@@ -44,6 +44,8 @@ uvicorn app.main:app --reload
 
 ## Перевірка і документація
 
+Карта практичних ПР13–ПР20: `docs/practicals-map.md`.
+
 Тести (без ключа і без моделі):
 ```
 pytest -q
