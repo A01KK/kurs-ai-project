@@ -41,3 +41,27 @@ uvicorn app.main:app --reload
 - `docs/` — внутрішні документи проєкту (паспорт, архітектура, ADR). Помічник їх не читає.
 - `tests/test_app.py` — тести без моделі.
 - `render.yaml`, `Dockerfile` — розгортання.
+
+## Перевірка і документація
+
+Тести (без ключа і без моделі):
+```
+pytest -q
+```
+Офлайн-оцінювання (20 прикладів):
+```
+LLM_PROVIDER=mock python eval/run.py offline-mock
+```
+Перевірка розгорнутого сервісу (без ключа):
+```
+APP_URL=https://<ваш-сервіс>.onrender.com python scripts/smoke.py
+```
+Прогін на справжній моделі — вручну, див. `docs/evaluation.md`.
+
+Документи:
+- `docs/passport.md` — паспорт проєкту (для захисту)
+- `docs/evaluation.md` — оцінювання і результати
+- `docs/reliability.md` — помилки, повтори, ліміти, журнал
+- `docs/ui-states.md` — стани інтерфейсу
+- `docs/deployment.md` — розгортання на Render і перевірка з чистого клона
+- `docs/openapi.json` — знімок контракту API

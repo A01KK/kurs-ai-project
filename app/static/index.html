@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помічник магазину</title>
+<style>
+  :root { --bg:#fafafa; --fg:#1b1b1f; --muted:#666; --line:#d7d7dc; --err:#b42318; --ok:#067647; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16161a; --fg:#eee; --muted:#9a9aa5; --line:#3a3a44; --err:#ff8a80; --ok:#6ce9a6; }
+  }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; }
+  label { display:block; font-weight:600; margin-bottom:6px; }
+  textarea { width:100%; min-height:90px; box-sizing:border-box; padding:10px; font:inherit;
+             background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:8px; }
+  button { margin-top:10px; padding:10px 18px; font:inherit; border-radius:8px; border:1px solid var(--line);
+           background:var(--fg); color:var(--bg); cursor:pointer; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .box { margin-top:16px; padding:12px; border:1px solid var(--line); border-radius:8px; white-space:pre-wrap; }
+  .box.error { border-color:var(--err); color:var(--err); }
+  .meta { color:var(--muted); font-size:.9rem; margin-top:8px; }
+  .badge { font-size:.8rem; padding:2px 8px; border-radius:999px; border:1px solid var(--line); }
+  .badge.mock { color:var(--err); }
+  .badge.main { color:var(--ok); }
+  .hint { color:var(--muted); font-size:.95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Помічник магазину «Сузірʼя»</h1>
+  <p class="hint">Відповідаю за нашими правилами повернення й доставки. Якщо відповіді немає в документах — так і скажу.
+     Приклади: «Скільки днів можна повернути товар?», «Коли доставка безкоштовна?»</p>
+
+  <form id="form">
+    <label for="question">Ваше питання</label>
+    <textarea id="question" name="question" maxlength="500" required
+              aria-describedby="hint-q"></textarea>
+    <div id="hint-q" class="hint">До 500 символів.</div>
+    <button id="send" type="submit">Надіслати</button>
+  </form>
+
+  <section id="status" role="status" aria-live="polite" aria-busy="false"></section>
+  <section id="result" class="box" hidden></section>
+  <section id="error" class="box error" role="alert" hidden></section>
+</main>
+
+<script>
+  // Текст від сервера вставляємо лише через textContent: моделі й документи не можуть виконати код.
+  const form = document.getElementById('form');
+  const question = document.getElementById('question');
+  const send = document.getElementById('send');
+  const status = document.getElementById('status');
+  const result = document.getElementById('result');
+  const errorBox = document.getElementById('error');
+
+  function show(el, text) { el.hidden = false; el.textContent = text; }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const text = question.value.trim();
+    if (!text) { show(errorBox, 'Напишіть питання, будь ласка.'); return; }
+    send.disabled = true;
+    status.setAttribute('aria-busy', 'true');
+    status.textContent = 'Шукаю відповідь…';
+    result.hidden = true; errorBox.hidden = true;
+    try {
+      const response = await fetch('/api/ask', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: text }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        const e = data.error || {};
+        const hint = e.retryable ? ' Можна повторити.' : '';
+        show(errorBox, `${e.message || 'Сталася помилка.'}${hint}\nІдентифікатор запиту: ${e.request_id || '—'}`);
+        return;
+      }
+      const sources = data.sources && data.sources.length ? data.sources.join(', ') : 'немає';
+      const mode = data.provider_kind === 'mock' ? 'тестовий режим, без моделі' : 'відповідь моделі';
+      show(result, `${data.answer}\n\nДжерела: ${sources}`);
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      const badge = document.createElement('span');
+      badge.className = `badge ${data.provider_kind === 'mock' ? 'mock' : 'main'}`;
+      badge.textContent = mode;
+      meta.appendChild(badge);
+      result.appendChild(meta);
+    } catch (err) {
+      // Збій самого зʼєднання: сервер не відповів, формату помилки немає.
+      show(errorBox, 'Немає звʼязку із сервером. Перевірте інтернет і спробуйте ще раз.');
+    } finally {
+      status.textContent = '';
+      status.setAttribute('aria-busy', 'false');
+      send.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

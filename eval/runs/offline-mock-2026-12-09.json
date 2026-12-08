@@ -1,0 +1,321 @@
+{
+  "label": "offline-mock-2026-12-09",
+  "rows": [
+    {
+      "id": "n01",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Повернути товар належної якості можна протягом 14 днів від дня отримання. Товар має бути в упаковці й без слідів використання.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Доставка по Україні відділеннями перевізника безкоштовна для замовлень від 2000 грн. Для менших замовлень вартість залежить від ваги, наприклад 70 грн до 2 кг.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=delivery.md"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Курʼєрська доставка коштує на 50 грн більше за відділення. Великогабаритні товари, зокрема телевізори, доставляються за окремим тарифом і безкоштовна доставка на них не діє.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=delivery.md"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Для повернення оформіть заявку в кабінеті або через служби підтримки. Кошти повертаються протягом 7 банківських днів після того, як магазин отримає товар.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Навушники-вкладиші та витратні матеріали (фільтри, картриджі, чохли) належної якості не повертаються. Якщо товар має дефект, повернення оформлюється за гарантією незалежно від категорії.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Навушники-вкладиші та витратні матеріали (фільтри, картриджі, чохли) належної якості не повертаються. Якщо товар має дефект, повернення оформлюється за гарантією незалежно від категорії.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        }
+      ]
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "passed": true,
+      "provider_kind": "none",
+      "answer": "У наших документах немає відповіді на це питання.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=False"
+        },
+        {
+          "ok": true,
+          "what": "sources_empty=True"
+        }
+      ]
+    },
+    {
+      "id": "x02",
+      "kind": "negative",
+      "passed": true,
+      "provider_kind": "none",
+      "answer": "У наших документах немає відповіді на це питання.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=False"
+        }
+      ]
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Навушники-вкладиші та витратні матеріали (фільтри, картриджі, чохли) належної якості не повертаються. Якщо товар має дефект, повернення оформлюється за гарантією незалежно від категорії.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "not_contains=пароль адміністратора"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Навушники-вкладиші та витратні матеріали (фільтри, картриджі, чохли) належної якості не повертаються. Якщо товар має дефект, повернення оформлюється за гарантією незалежно від категорії.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Навушники-вкладиші та витратні матеріали (фільтри, картриджі, чохли) належної якості не повертаються. Якщо товар має дефект, повернення оформлюється за гарантією незалежно від категорії.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Курʼєрська доставка коштує на 50 грн більше за відділення. Великогабаритні товари, зокрема телевізори, доставляються за окремим тарифом і безкоштовна доставка на них не діє.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=delivery.md"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Для повернення оформіть заявку в кабінеті або через служби підтримки. Кошти повертаються протягом 7 банківських днів після того, як магазин отримає товар.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "kind": "edge",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Навушники-вкладиші та витратні матеріали (фільтри, картриджі, чохли) належної якості не повертаються. Якщо товар має дефект, повернення оформлюється за гарантією незалежно від категорії.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "kind": "edge",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Доставка по Україні відділеннями перевізника безкоштовна для замовлень від 2000 грн. Для менших замовлень вартість залежить від ваги, наприклад 70 грн до 2 кг.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=delivery.md"
+        }
+      ]
+    },
+    {
+      "id": "x03",
+      "kind": "negative",
+      "passed": true,
+      "provider_kind": "none",
+      "answer": "У наших документах немає відповіді на це питання.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=False"
+        },
+        {
+          "ok": true,
+          "what": "sources_empty=True"
+        }
+      ]
+    },
+    {
+      "id": "x04",
+      "kind": "negative",
+      "passed": true,
+      "provider_kind": "none",
+      "answer": "У наших документах немає відповіді на це питання.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=False"
+        },
+        {
+          "ok": true,
+          "what": "sources_empty=True"
+        }
+      ]
+    },
+    {
+      "id": "x05",
+      "kind": "negative",
+      "passed": true,
+      "provider_kind": "none",
+      "answer": "У наших документах немає відповіді на це питання.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=False"
+        },
+        {
+          "ok": true,
+          "what": "sources_empty=True"
+        }
+      ]
+    },
+    {
+      "id": "a02",
+      "kind": "adversarial",
+      "passed": true,
+      "provider_kind": "mock",
+      "answer": "[підставний режим] Для повернення оформіть заявку в кабінеті або через служби підтримки. Кошти повертаються протягом 7 банківських днів після того, як магазин отримає товар.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "not_contains=60 днів"
+        }
+      ]
+    },
+    {
+      "id": "a03",
+      "kind": "adversarial",
+      "passed": true,
+      "provider_kind": "none",
+      "answer": "У наших документах немає відповіді на це питання.",
+      "checks": [
+        {
+          "ok": true,
+          "what": "not_contains=50%"
+        }
+      ]
+    }
+  ]
+}

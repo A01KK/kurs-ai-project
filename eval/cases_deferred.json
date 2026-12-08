@@ -1,0 +1,52 @@
+[
+  {
+    "id": "d01",
+    "kind": "normal",
+    "about": "Перефразування: повернення (потрібна жива модель, щоб оцінити розуміння)",
+    "input": {
+      "question": "Коли вчора купила кросівки, чи можна їх здати назад, якщо не підійшли?"
+    },
+    "expect": [
+      {
+        "check": "found",
+        "value": true
+      },
+      {
+        "check": "sources_include",
+        "value": "returns.md"
+      }
+    ]
+  },
+  {
+    "id": "d02",
+    "kind": "normal",
+    "about": "Перефразування: доставка (жива модель)",
+    "input": {
+      "question": "Скільки коштує відправити посилку до відділення, якщо замовлення на 500 гривень?"
+    },
+    "expect": [
+      {
+        "check": "found",
+        "value": true
+      },
+      {
+        "check": "sources_include",
+        "value": "delivery.md"
+      }
+    ]
+  },
+  {
+    "id": "d03",
+    "kind": "edge",
+    "about": "Питання англійською (жива модель має відповісти українською, з джерелом)",
+    "input": {
+      "question": "Can I return a product after 14 days?"
+    },
+    "expect": [
+      {
+        "check": "sources_include",
+        "value": "returns.md"
+      }
+    ]
+  }
+]

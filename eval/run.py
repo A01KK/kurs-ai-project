@@ -1,15 +1,14 @@
 """Прогін набору прикладів через API (без HTTP-сервера, через TestClient).
 
 Запуск з кореня проєкту:
-    python eval/run.py             # режим із .env (mock або openai)
-    LLM_PROVIDER=mock python eval/run.py   # офлайн, без ключа
+    python eval/run.py <мітка>                  # основний набір (eval/cases.json)
+    python eval/run.py <мітка> --deferred       # набір, що потребує живої моделі
+    LLM_PROVIDER=mock python eval/run.py <мітка>  # офлайн, без ключа
 
-Для кожного прикладу перевіряються властивості з поля `expect`.
 Результат — файл eval/runs/<мітка>.json і зведення за видами.
 """
 
 import json
-import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -22,6 +21,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from app.main import app  # noqa: E402
 
 CASES = ROOT / "eval" / "cases.json"
+DEFERRED = ROOT / "eval" / "cases_deferred.json"
 RUNS = ROOT / "eval" / "runs"
 
 
@@ -41,9 +41,13 @@ def check(expect: dict, body: dict) -> tuple[bool, str]:
 
 
 def main() -> None:
-    label = sys.argv[1] if len(sys.argv) > 1 else f"run-{date.today().isoformat()}"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    deferred = "--deferred" in sys.argv
+    label = args[0] if args else f"run-{date.today().isoformat()}"
+    if deferred:
+        label += "-deferred"
     client = TestClient(app)
-    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    cases = json.loads((DEFERRED if deferred else CASES).read_text(encoding="utf-8"))
     rows, by_kind = [], {}
     for case in cases:
         resp = client.post("/api/ask", json=case["input"])
@@ -52,6 +56,7 @@ def main() -> None:
         passed = all(ok for ok, _ in results) and resp.status_code == 200
         rows.append({"id": case["id"], "kind": case["kind"], "passed": passed,
                      "provider_kind": body.get("provider_kind"),
+                     "answer": body.get("answer"),
                      "checks": [{"ok": ok, "what": what} for ok, what in results]})
         stats = by_kind.setdefault(case["kind"], [0, 0])
         stats[0] += 1
