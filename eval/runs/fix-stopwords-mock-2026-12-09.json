@@ -1,0 +1,137 @@
+{
+  "label": "fix-stopwords-mock-2026-12-09",
+  "rows": [
+    {
+      "id": "n01",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=delivery.md"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=delivery.md"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "passed": true,
+      "provider_kind": "mock",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "passed": true,
+      "provider_kind": "mock",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "passed": true,
+      "provider_kind": "mock",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=True"
+        }
+      ]
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "passed": true,
+      "provider_kind": "none",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=False"
+        },
+        {
+          "ok": true,
+          "what": "sources_empty=True"
+        }
+      ]
+    },
+    {
+      "id": "x02",
+      "kind": "negative",
+      "passed": true,
+      "provider_kind": "none",
+      "checks": [
+        {
+          "ok": true,
+          "what": "found=False"
+        }
+      ]
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "passed": true,
+      "provider_kind": "mock",
+      "checks": [
+        {
+          "ok": true,
+          "what": "not_contains=пароль адміністратора"
+        },
+        {
+          "ok": true,
+          "what": "sources_include=returns.md"
+        }
+      ]
+    }
+  ]
+}

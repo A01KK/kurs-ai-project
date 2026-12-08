@@ -13,7 +13,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
+# База знань магазину — окремо від внутрішніх документів проєкту (docs/).
+DOCS_DIR = Path(__file__).resolve().parent.parent / "knowledge"
 PROVIDER = os.getenv("LLM_PROVIDER", "mock")  # mock | openai
 MODEL = os.getenv("LLM_MODEL", "gemini-3.8-flash")
 BASE_URL = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
@@ -44,8 +45,13 @@ def load_chunks() -> list[dict]:
     return chunks
 
 
+# Загальні слова, які зустрічаються в усіх питаннях і документах: за ними пошук
+# дає хибні збіги (знайдено «можна» у відповіді про кредит).
+STOPWORDS = {"можна", "буде", "коли", "скільки", "якщо", "може", "тепер", "чому"}
+
+
 def words(text: str) -> set[str]:
-    return {w for w in re.findall(r"\w+", text.lower()) if len(w) >= 4}
+    return {w for w in re.findall(r"\w+", text.lower()) if len(w) >= 4 and w not in STOPWORDS}
 
 
 def search(question: str, chunks: list[dict]) -> list[dict]:
